@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Mi Portafolio | Desarrollador Web</title>
+
+        <!-- ESTILOS (CSS) -->
+        <style>
+            /* --- VARIABLES Y RESET --- */
+            :root {
+                --primary-color: #3b82f6;
+                --bg-color: #0f172a;
+                --card-bg: #1e293b;
+                --text-color: #e2e8f0;
+                --text-muted: #94a3b8;
+                --font-main: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            html {
+                scroll-behavior: smooth; /* Desplazamiento suave */
+            }
+
+            body {
+                font-family: var(--font-main);
+                background-color: var(--bg-color);
+                color: var(--text-color);
+                line-height: 1.6;
+            }
+
+            a {
+                text-decoration: none;
+                color: inherit;
+                transition: 0.3s;
+            }
+            ul {
+                list-style: none;
+            }
+
+            /* --- CONTENEDORES --- */
+            .container {
+                max-width: 1100px;
+                margin: 0 auto;
+                padding: 0 20px;
+            }
+
+            section {
+                padding: 80px 0;
+            }
+
+            h1,
+            h2,
+            h3 {
+                margin-bottom: 1rem;
+            }
+            .section-title {
+                font-size: 2.5rem;
+                text-align: center;
+                margin-bottom: 3rem;
+                position: relative;
+            }
+            .section-title::after {
+                content: "";
+                display: block;
+                width: 60px;
+                height: 4px;
+                background: var(--primary-color);
+                margin: 10px auto 0;
+                border-radius: 2px;
+            }
+
+            /* --- NAVEGACIÓN --- */
+            nav {
+                background-color: rgba(15, 23, 42, 0.9);
+                position: sticky;
+                top: 0;
+                z-index: 1000;
+                padding: 1rem 0;
+                border-bottom: 1px solid var(--card-bg);
+            }
+
+            nav .container {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+                font-weight: bold;
+                color: var(--primary-color);
+            }
+
+            .nav-links {
+                display: flex;
+                gap: 20px;
+            }
+            .nav-links a:hover {
+                color: var(--primary-color);
+            }
+
+            /* --- HERO SECTION --- */
+            #inicio {
+                height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 4rem;
+                margin-bottom: 1rem;
+            }
+
+            .hero-text span {
+                color: var(--primary-color);
+            }
+            .hero-text p {
+                font-size: 1.5rem;
+                color: var(--text-muted);
+                max-width: 600px;
+                margin: 0 auto 2rem;
+            }
+
+            .btn {
+                display: inline-block;
+                background: var(--primary-color);
+                color: white;
+                padding: 10px 30px;
+                border-radius: 5px;
+                font-weight: bold;
+            }
+            .btn:hover {
+                opacity: 0.9;
+                transform: translateY(-2px);
+            }
+
+            /* --- SKILLS & SOBRE MÍ --- */
+            .skills-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 20px;
+                text-align: center;
+            }
+
+            .skill-item {
+                background: var(--card-bg);
+                padding: 15px;
+                border-radius: 8px;
+                font-weight: bold;
+            }
+
+            .about-text {
+                max-width: 700px;
+                margin: 0 auto;
+                text-align: center;
+            }
+
+            /* --- PORTFOLIO (PROYECTOS) --- */
+            .projects-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 30px;
+            }
+
+            .project-card {
+                background: var(--card-bg);
+                border-radius: 10px;
+                overflow: hidden;
+                transition: transform 0.3s ease;
+            }
+
+            .project-card:hover {
+                transform: translateY(-10px);
+            }
+
+            .project-img {
+                width: 100%;
+                height: 200px;
+                background-color: #334155; /* Color placeholder */
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: var(--text-muted);
+            }
+
+            .project-info {
+                padding: 20px;
+            }
+            .tech-stack {
+                font-size: 0.8rem;
+                color: var(--primary-color);
+                margin-top: 10px;
+            }
+
+            /* --- CONTACTO --- */
+            .contact-form {
+                max-width: 600px;
+                margin: 0 auto;
+                background: var(--card-bg);
+                padding: 40px;
+                border-radius: 10px;
+            }
+
+            .form-group {
+                margin-bottom: 20px;
+            }
+            input,
+            textarea {
+                width: 100%;
+                padding: 10px;
+                background: var(--bg-color);
+                border: 1px solid #334155;
+                color: white;
+                border-radius: 5px;
+            }
+            input:focus,
+            textarea:focus {
+                outline: none;
+                border-color: var(--primary-color);
+            }
+
+            /* --- FOOTER --- */
+            footer {
+                text-align: center;
+                padding: 2rem 0;
+                background: #020617;
+                color: var(--text-muted);
+            }
+
+            /* --- ANIMACIONES (JS) --- */
+            .reveal {
+                opacity: 0;
+                transform: translateY(30px);
+                transition: all 0.8s ease;
+            }
+            .reveal.active {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        </style>
+    </head>
+    <body>
+        <!-- NAVEGACIÓN -->
+        <nav>
+            <div class="container">
+                <a href="#" class="logo">Dev.</a>
+                <ul class="nav-links">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#about">Sobre mí</a></li>
+                    <li><a href="#projects">Proyectos</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- HERO SECTION -->
+        <section id="inicio" class="reveal">
+            <div class="container hero-text">
+                <h1>Hola, soy <span>[Tu Nombre]</span></h1>
+                <p>
+                    Desarrollador Web Full Stack especializado en construir experiencias digitales modernas y
+                    funcionales.
+                </p>
+                <a href="#projects" class="btn">Ver Proyectos</a>
+            </div>
+        </section>
+
+        <!-- SOBRE MÍ / SKILLS -->
+        <section id="about" class="container reveal">
+            <h2 class="section-title">Mi Perfil</h2>
+            <div style="display: flex; gap: 40px; align-items: center; flex-wrap: wrap">
+                <!-- Puedes poner aquí una foto de perfil -->
+                <div style="flex: 1; min-width: 300px; font-size: 1.2rem; line-height: 1.8">
+                    <p>
+                        Como desarrollador con más de 5 años de experiencia, me apasiona resolver problemas complejos y
+                        traducir ideas en código limpio.
+                    </p>
+                    <br />
+                    <p>
+                        Mi enfoque se centra en el "Clean Code", la usabilidad del usuario y mantener un sistema
+                        sostenible a largo plazo. Ayudo a startups y empresas a digitalizar sus procesos.
+                    </p>
+                </div>
+
+                <!-- Grid de Skills -->
+                <div class="skills-grid">
+                    <div class="skill-item">HTML5</div>
+                    <div class="skill-item">CSS3</div>
+                    <div class="skill-item">JavaScript (ES6+)</div>
+                    <div class="skill-item">React.js</div>
+                    <div class="skill-item">Node.js</div>
+                    <div class="skill-item">Git & GitLab</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROYECTOS -->
+        <section id="projects" class="container reveal">
+            <h2 class="section-title">Proyectos Recientes</h2>
+
+            <div class="projects-grid">
+                <!-- Proyecto 1 -->
+                <div class="project-card">
+                    <div class="project-img">Imagen Proyecto 1</div>
+                    <div class="project-info">
+                        <h3>E-commerce Dashboard</h3>
+                        <p>Una interfaz administradora para gestionar productos con gráficos en tiempo real.</p>
+                        <br />
+                        <div class="tech-stack">React • Firebase • Chart.js</div>
+                    </div>
+                </div>
+
+                <!-- Proyecto 2 -->
+                <div class="project-card">
+                    <div class="project-img">Imagen Proyecto 2</div>
+                    <div class="project-info">
+                        <h3>App de Tareas (To-Do)</h3>
+                        <p>Aplicación responsiva para gestionar listas personalizadas con localstorage.</p>
+                        <br />
+                        <div class="tech-stack">JavaScript • LocalStorage • CSS Grid</div>
+                    </div>
+                </div>
+
+                <!-- Proyecto 3 -->
+                <div class="project-card">
+                    <div class="project-img">Imagen Proyecto 3</div>
+                    <div class="project-info">
+                        <h3>Portafolio Personal</h3>
+                        <p>Landing page minimalista para diseñadores y desarrolladores.</p>
+                        <br />
+                        <div class="tech-stack">HTML • CSS • JS (Vanilla)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACTO -->
+        <section id="contacto" class="container reveal">
+            <h2 class="section-title">Hablemos</h2>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Nombre</label>
+                        <input type="text" id="name" required placeholder="Tu nombre" />
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required placeholder="tucorreo@ejemplo.com" />
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Mensaje</label>
+                        <textarea id="message" rows="5" required placeholder="¿En qué puedo ayudarte?"></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="border: none; cursor: pointer">Enviar Mensaje</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>&copy; 2023 [Tu Nombre]. Diseñado con código.</p>
+        </footer>
+
+        <!-- JAVASCRIPT (FUNCIONES) -->
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                // 1. Manejo de la Scroll Animación
+                const reveals = document.querySelectorAll(".reveal");
+
+                const scrollFunction = () => {
+                    window.scrollBy({
+                        top: 0,
+                        behavior: "smooth", // Esto ya maneja el scroll suave nativo
+                    });
+
+                    window.addEventListener(
+                        "scroll",
+                        () => {
+                            let windowHeight = window.innerHeight;
+
+                            reveals.forEach(reveal => {
+                                const boxTop = reveal.getBoundingClientRect().top;
+
+                                if (boxTop < windowHeight - 50) {
+                                    reveal.classList.add("active");
+                                } else {
+                                    reveal.classList.remove("active");
+                                }
+                            });
+                        },
+                        { passive: true },
+                    ); // Optimización para que el navegador maneje el scroll
+                };
+
+                window.addEventListener("scroll", scrollFunction);
+
+                // 2. Manejo del Formulario de Contacto
+                const form = document.getElementById("contactForm");
+
+                form.addEventListener("submit", e => {
+                    e.preventDefault(); // Evita que la página se recargue
+
+                    // Simulación de envío
+                    const btn = form.querySelector("button");
+                    const originalText = btn.innerText;
+
+                    btn.innerText = "Enviando...";
+
+                    setTimeout(() => {
+                        alert("¡Mensaje enviado correctamente! (Simulación)");
+                        form.reset();
+                        btn.innerText = originalText;
+                    }, 1500);
+                });
+            });
+        </script>
+    </body>
+</html>
